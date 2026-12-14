@@ -19,7 +19,8 @@ jobs:
           java-version: 17
       - run: |
           npm install
-          npm install -D typescript
+          rm -f capacitor.config.ts
+          printf '{"appId":"com.local.chessreview","appName":"Chess Review","webDir":"dist","bundledWebRuntime":false}\n' > capacitor.config.json
           npx cap add android
           npm run android:sync
           cd android && chmod +x gradlew && ./gradlew assembleDebug
