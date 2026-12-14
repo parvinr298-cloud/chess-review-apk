@@ -19,6 +19,7 @@ jobs:
           java-version: 17
       - run: |
           npm install
+          npm install -D typescript
           npx cap add android
           npm run android:sync
           cd android && chmod +x gradlew && ./gradlew assembleDebug
